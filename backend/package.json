@@ -2,7 +2,7 @@
   "name": "business-market-monitor-backend",
   "version": "1.0.0",
   "private": true,
-  "description": "Backend API for the Business Market Monitoring & Alert Platform (Version 1)",
+  "description": "Backend API and market intelligence engine for AI Market Intelligence Agent (AMIA)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

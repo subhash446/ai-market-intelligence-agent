@@ -2,6 +2,7 @@
   "name": "frontend-react",
   "private": true,
   "version": "0.0.0",
+  "description": "React + Vite Obsidian-Zinc frontend for AI Market Intelligence Agent (AMIA)",
   "type": "module",
   "scripts": {
     "dev": "vite",

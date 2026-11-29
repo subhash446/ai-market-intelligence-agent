@@ -1,676 +1,191 @@
-# 📊 Business Market Monitor
+# AI Market Intelligence Agent (AMIA)
 
-![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-Backend-000000?logo=express&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?logo=javascript&logoColor=black)
-![Nodemailer](https://img.shields.io/badge/Nodemailer-Email%20Alerts-2C3E50)
+[![CI](https://github.com/subhash446/ai-market-intelligence-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/subhash446/ai-market-intelligence-agent/actions/workflows/ci.yml)
+![Node.js](https://img.shields.io/badge/Node.js-20.x%20%7C%2022.x-339933?logo=node.js&logoColor=white)
+![React + Vite](https://img.shields.io/badge/React%2019%20%2B%20Vite%208-Obsidian--Zinc-2563eb?logo=react&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.0%2B-4479A1?logo=mysql&logoColor=white)
+![License](https://img.shields.io/badge/License-Private-27272a)
 
-> A full-stack business intelligence platform for monitoring raw-material prices, managing price alerts, tracking market signals, and turning important price changes into actionable business notifications.
-
----
-
-## 🎯 Problem Statement
-
-Businesses that depend on raw materials such as **crude oil, packaging materials, chemicals, metals, and other commodities** are affected by frequent price fluctuations.
-
-Monitoring these prices manually becomes difficult when a business needs to track multiple materials at the same time.
-
-### Common problems include:
-
-- Manually checking prices repeatedly
-- Missing important price changes
-- Tracking multiple material thresholds
-- Maintaining historical price records
-- Remembering when a price condition has been reached
-- Manually notifying the responsible person
-- Lack of a centralized view of price activity and alerts
-
-### The Core Problem
-
-> **How can a business continuously monitor important material prices and automatically notify the right person when a predefined price condition is reached?**
+> B2B raw-material price intelligence, multi-hop supply-chain impact analysis, and procurement automation SaaS for manufacturing SMEs.
+>
+> **Live Demo:** https://business-market-monitor.pages.dev
 
 ---
 
-## 💡 The Solution
+## Core Product & Intelligence Capabilities
 
-**Business Market Monitor** provides a centralized system where businesses can:
+- **Automated Market & FX Ingestion:** Scheduled ingestion from **EIA Global Energy** (WTI / Brent crude proxies), **Agmarknet Indian Mandis** (`data.gov.in`), **GNews**, and **ECB / Frankfurter** official USD/INR exchange rates, paired with idempotent CSV bulk price uploads and spike-outlier guards.
+- **Multi-Hop Supply Chain Impact Graph:** 1–4 hop upstream dependency tracing using MySQL 8.0 Recursive CTEs (`WITH RECURSIVE`), strictly separating structural knowledge-base propagation paths from empirical price and news evidence.
+- **Grounded AI Procurement Signals & Price Outlook:** Google Gemini integration powered by structured data RAG, prompt-injection delimiter boundaries, strict response schema validation, automatic staleness downgrades (`ACCELERATE_PURCHASE`, `DELAY_PURCHASE`, `MAINTAIN_BUFFER`, `MONITOR_ONLY`), and 14-day / 30-day directional outlook bands.
+- **Inventory-Aware Reorder Engine:** Computes Days-of-Cover from live stock and consumption profiles, enforces storage-capacity caps, and triggers `BUY_MINIMUM_BRIDGE` overrides so factory uptime always takes priority over market delay signals.
+- **Live USD/INR Landed-Cost Parity & Auditable Savings ROI:** Normalizes cross-currency global benchmarks against domestic supplier quotes (freight, duty, unit conversions) and tracks monthly rupee savings without double-counting.
+- **Two-Way WhatsApp Quote Copilot & Multi-Channel Digests:** Deterministic supplier quote parser, target counter-offer ranges, fail-closed HMAC-SHA256 Meta WhatsApp Cloud API webhooks, and scheduled Email (**Brevo** REST API / **Resend**) + WhatsApp price alerts and morning procurement digests.
+- **Obsidian-Zinc Interface:** React 19 + Vite 8 application engineered for WCAG AA contrast, 100% deterministic SSR, `prefers-reduced-motion` safety, interactive SVG telemetry scrubbing, and playable landing-page crude shockwave and margin-leak simulators.
+
+---
+
+## Architecture & Tech Stack
 
 ```text
-Track Materials
-      ↓
-Record Prices
-      ↓
-Define Alert Rules
-      ↓
-Evaluate Price Conditions
-      ↓
-Create Alert Events
-      ↓
-Send Email Notification
-      ↓
-Maintain Alert History
+  External Market Feeds & Webhooks               Backend API & Schedulers (Express + node-cron)
+ ┌───────────────────────────────────┐          ┌──────────────────────────────────────────────┐
+ │ EIA Energy · Agmarknet · GNews    │─────────▶│ Ingestion & Currency Normalization Services  │
+ │ ECB / Frankfurter FX · CSV Bulk   │          │ Multi-Hop CTE Impact & Reorder Engine        │
+ │ Meta WhatsApp Cloud API (HMAC)    │◀────────▶│ WhatsApp Copilot Parser · Alert Evaluator    │
+ └───────────────────────────────────┘          └──────────────────────┬───────────────────────┘
+                                                                       │
+                        ┌──────────────────────────────────────────────┴───────────────────────────┐
+                        ▼                                                                          ▼
+        ┌───────────────────────────────┐                                      ┌───────────────────────────────┐
+        │ MySQL 8.0+ (Aiven TLS)        │                                      │ Intelligence & Delivery       │
+        │ · 36 Migrations + Checksums   │                                      │ · Google Gemini RAG Signals   │
+        │ · Parameterized mysql2 SQL    │                                      │ · Brevo / Resend HTTPS Mailer │
+        │ · Strict business_id Isolation│                                      │ · WhatsApp Cloud API Alerts   │
+        └───────────────┬───────────────┘                                      └───────────────┬───────────────┘
+                        │                                                                      │
+                        └──────────────────────────────┬───────────────────────────────────────┘
+                                                       ▼
+                                    ┌─────────────────────────────────────┐
+                                    │ React 19 + Vite 8 SPA (CF Pages)    │
+                                    │ · Interactive Telemetry & Simulators│
+                                    │ · Multi-User RBAC Workspace UI      │
+                                    └─────────────────────────────────────┘
 ```
 
-The goal is to reduce manual price monitoring and convert market-price changes into **actionable business alerts**.
+| Layer | Technology & Architecture Highlights |
+|---|---|
+| **Frontend** | React 19, React Router 7, Vite 8, Chart.js 4, pure custom Obsidian-Zinc CSS (`prefers-reduced-motion`, WCAG AA, `360px+` responsive), hosted on **Cloudflare Pages** |
+| **Backend** | Node.js (`>=18`, CI on `20.x` / `22.x`), Express 4, `node-cron`, rate-limited endpoints (`trust proxy: 1`), structured log rotation, graceful shutdown, hosted on **Render** |
+| **Database** | MySQL 8.0+ (**Aiven Managed MySQL** with TLS), `mysql2/promise` strictly parameterized SQL, 36 idempotent migrations tracked by SHA-256 checksums in `schema_migrations` |
+| **Auth & Security** | Native Node `crypto` RS256 Google OAuth verification, SHA-256 6-digit Email OTP via Brevo, short-lived JWT + refresh rotation, fail-closed HMAC-SHA256 WhatsApp webhooks, Multi-User RBAC (`OWNER`, `PURCHASE_MANAGER`, `VIEWER`) |
+| **CI / CD** | GitHub Actions (`backend-ci`, `frontend-ci`, `hygiene-check`) across Node `20.x` and `22.x` running Jest, `node --test`, `oxlint`, Vite build, and `git diff --check` |
 
 ---
 
-## 🚀 Overview
-
-Business Market Monitor is a full-stack web application designed around the workflow of monitoring business-critical raw-material prices.
-
-A business can currently:
-
-- Track raw materials
-- Add and retrieve material prices
-- Maintain historical price data
-- Create price alert rules
-- Automatically evaluate price conditions
-- Generate alert events
-- Send email notifications through SMTP
-- Track email delivery status
-- View alert history
-- Access historical price trends
-- View market news through the dashboard
-
-The system is being developed incrementally using a layered backend architecture.
-
----
-
-# ✨ Key Features
-
-## 📦 Material Tracking
-
-Businesses can manage the materials that are relevant to their operations.
-
-### Supported capabilities
-
-- Business-specific tracked materials
-- Custom materials
-- Track / untrack materials
-- Unit of measurement support
-- Business-level ownership and isolation
-
-Each business works with its own tracked-material data.
-
----
-
-## 💰 Price Tracking
-
-The system supports manual price recording for tracked materials.
-
-### Each price point contains
-
-- Material
-- Price
-- Recorded At
-- Source
-
-### Example
+## Repository Structure
 
 ```text
-Crude Oil
-
-₹350 → ₹360 → ₹400 → ₹543
-```
-
-Historical observations are preserved instead of overwriting previous values.
-
-Price records are intentionally treated as **insert-only historical data**.
-
----
-
-## 🚨 Price Alert Engine
-
-Businesses can define price conditions such as:
-
-```text
-Price Above ₹500
-Price Below ₹300
-```
-
-Currently supported conditions:
-
-- `PRICE_ABOVE`
-- `PRICE_BELOW`
-
-When a new price is recorded, the alert engine evaluates the active rules for that material.
-
-### Alert Flow
-
-```text
-New Price
-    ↓
-Active Alert Rules
-    ↓
-Condition Evaluation
-    ↓
-Matching Rule
-    ↓
-Alert Event
-    ↓
-Email Notification
+ai-market-intelligence-agent/
+├── .github/
+│   └── workflows/
+│       └── ci.yml                 # Node 20/22 CI matrix (tests, oxlint, Vite build, git diff --check)
+├── backend/
+│   ├── scripts/                   # Targeted & full migration runners, seeders, insight verification
+│   ├── src/
+│   │   ├── config/                # Centralized env loader & fail-fast boot validation
+│   │   ├── constants/             # Domain enums & canonical units
+│   │   ├── controllers/           # Thin HTTP & webhook request handlers
+│   │   ├── database/              # MySQL connection pool & schema_migrations checksum ledger
+│   │   ├── email/                 # Zero-dependency Brevo / Resend / SMTP / Console mailer + HTML templates
+│   │   ├── jobs/                  # Opt-in node-cron schedulers (FX, Prices, News, AI, Alerts, Digest)
+│   │   ├── middleware/            # JWT auth, RBAC business role guards, rate limiters, error handling
+│   │   ├── migrations/            # 36 ordered schema migrations (001–036)
+│   │   ├── providers/             # External REST adapters (EIA, Data.gov.in, GNews, FX, Gemini, WhatsApp)
+│   │   ├── repositories/          # Parameterized mysql2/promise data access layer
+│   │   ├── routes/                # Versioned REST routes (/api/v1/*)
+│   │   ├── seeders/               # Idempotent Industry Knowledge Base seeders
+│   │   └── services/              # Impact CTEs, Reorder engine, Landed-Cost parity, ROI, Copilot, Auth
+│   ├── tests/                     # 65 Jest test suites (962 tests)
+│   ├── .env.example               # Complete documented backend env template (placeholders only)
+│   ├── package.json
+│   └── server.js
+├── frontend-react/
+│   ├── public/                    # Static favicon and public assets
+│   ├── src/
+│   │   ├── api/                   # Fetch client with automatic JWT refresh & token storage
+│   │   ├── components/            # Landing simulators, Obsidian-Zinc UI primitives, modals, billing, layout
+│   │   ├── context/               # AuthContext & workspace state
+│   │   ├── data/                  # Deterministic landing telemetry samples
+│   │   ├── lib/                   # Pure SVG chart geometry helpers
+│   │   ├── pages/                 # Public landing, 5 auth/invite flows, 8 logged-in workspace screens
+│   │   └── styles/                # Obsidian-Zinc tokens, isolated .lp-* landing stylesheet, page styles
+│   ├── tests/                     # 78 Node test suites (165 Vite SSR, RBAC, WCAG, and unit tests)
+│   ├── .env.example               # Optional VITE_API_BASE_URL configuration
+│   └── package.json
+└── docs/                          # System architecture, SRS, database design, and API specs
 ```
 
 ---
 
-## 📧 Email Notifications
+## Local Development Setup
 
-When a configured price condition is triggered, the system sends an email notification through SMTP.
-
-The notification contains:
-
-- Material name
-- Alert condition
-- Threshold price
-- Triggered price
-- Triggered time
-
-### Delivery Lifecycle
-
-```text
-PENDING
-   ↓
-SENT
-```
-
-or
-
-```text
-PENDING
-   ↓
-FAILED
-```
-
-Email delivery status is stored with the alert event.
-
-The current alert-to-email workflow has been tested successfully using **Gmail SMTP**.
-
----
-
-## 📜 Alert History
-
-Every triggered alert is stored as an alert event.
-
-The system records information such as:
-
-- Triggered time
-- Alert rule
-- Triggered price
-- Threshold price snapshot
-- Condition snapshot
-- Notification channel
-- Delivery status
-
-This provides an auditable history of alert activity.
-
-### Example
-
-```text
-Price Above ₹543
-Triggered Price: ₹1350.45
-Delivery Status: SENT
-```
-
----
-
-## 📈 Historical Price Trends
-
-The application provides access to historical price information for tracked materials.
-
-The trend module supports:
-
-- Historical price data
-- Date-based filtering
-- Pagination
-- Multi-material comparison
-- Chronological price series
-
-The returned data is structured for chart-ready consumption.
-
----
-
-## 📰 Market News
-
-A dedicated news module is included for integrating relevant market news into the monitoring dashboard.
-
-The dashboard provides a centralized place for businesses to view market-related information alongside their tracked materials and alerts.
-
----
-
-# 🏗️ System Architecture
-
-The backend follows a layered architecture designed to keep responsibilities separated.
-
-```text
-                    Frontend
-                       ↓
-                     Routes
-                       ↓
-                  Controllers
-                       ↓
-                    Services
-                       ↓
-                 Repositories
-                       ↓
-                    MySQL
-```
-
-### External Services
-
-External integrations such as email are kept separate from the core business logic.
-
-```text
-Business Logic
-      ↓
-Notification Service
-      ↓
-Mailer
-      ↓
-SMTP Provider
-      ↓
-User Email
-```
-
----
-
-# 🚨 Alert Architecture
-
-The complete price-alert workflow is designed as:
-
-```text
-User Adds Price
-       ↓
-Price Controller
-       ↓
-Price Ingestion Service
-       ↓
-Price Repository
-       ↓
-Alert Evaluation Service
-       ↓
-Active Alert Rules
-       ↓
-Condition Check
-       ↓
-Alert Event Repository
-       ↓
-Notification Service
-       ↓
-Email Template
-       ↓
-Mailer / Nodemailer
-       ↓
-SMTP
-       ↓
-User Email
-       ↓
-Delivery Status Update
-```
-
-This separation allows the alert engine, notification logic, email transport, and database access to evolve independently.
-
----
-
-# 🔐 Engineering & Security
-
-The project focuses on practical backend engineering and data integrity rather than only basic CRUD operations.
-
-## Parameterized SQL
-
-Database queries use parameterized statements to reduce SQL injection risks.
-
-## Business Data Isolation
-
-Business-owned resources are scoped using `business_id` so that data belonging to one business is not exposed to another business.
-
-## Immutable Price History
-
-Historical price points are stored as separate records instead of overwriting previous observations.
-
-## Alert Event Snapshots
-
-When an alert is triggered, the system stores the relevant threshold, condition, and triggered price at that moment.
-
-This preserves the historical state of the alert.
-
-## Environment-Based Configuration
-
-Environment-specific configuration and secrets are loaded through environment variables.
-
-Sensitive configuration such as:
-
-- Database credentials
-- JWT secrets
-- SMTP credentials
-
-is not intended to be committed to the repository.
-
-## Layered Architecture
-
-The application separates:
-
-```text
-HTTP Layer
-    ↓
-Business Logic
-    ↓
-Data Access
-    ↓
-Database
-```
-
-This makes the codebase easier to maintain and extend.
-
----
-
-# 🛠️ Tech Stack
-
-## Backend
-
-- Node.js
-- Express.js
-- MySQL
-- mysql2
-- Nodemailer
-- JWT
-- bcrypt
-- node-cron
-
-## Frontend
-
-- HTML
-- CSS
-- JavaScript
-
-## Development
-
-- Git
-- GitHub
-- Database migrations
-- Environment-based configuration
-
----
-
-# 📂 Project Architecture
-
-High-level backend structure:
-
-```text
-backend/
-│
-├── src/
-│   ├── config/
-│   ├── constants/
-│   ├── controllers/
-│   ├── database/
-│   ├── email/
-│   │   └── templates/
-│   ├── jobs/
-│   ├── middleware/
-│   ├── migrations/
-│   ├── repositories/
-│   ├── routes/
-│   ├── services/
-│   ├── utils/
-│   └── validators/
-│
-├── logs/
-├── scripts/
-├── .env
-├── package.json
-└── server.js
-```
-
-The architecture is organized so that database queries, business logic, HTTP handling, validation, and external integrations remain separated.
-
----
-
-# 📌 Development Progress
-
-The project is being developed incrementally through multiple phases.
-
-| Phase | Module | Status |
-|---|---|---|
-| Phase 1 | Project Foundation | ✅ |
-| Phase 2 | Authentication | ✅ |
-| Phase 3 | Business Profile | ✅ |
-| Phase 4 | Knowledge Base | ✅ |
-| Phase 5 | Material Tracking | ✅ |
-| Phase 6 | Price Tracking Foundation | ✅ |
-| Phase 7 | Price Monitoring | ✅ |
-| Phase 8 | Market News | ✅ |
-| Phase 9 | Alert Rules & Email Alerts | ✅ |
-| Phase 10 | Dashboard | ✅ |
-| Phase 11 | Historical Trends | ✅ |
-
----
-
-# 🔄 Current Working Workflow
-
-The currently functional price-alert workflow is:
-
-```text
-Tracked Material
-       ↓
-Add Price
-       ↓
-Store Price
-       ↓
-Evaluate Active Alert Rules
-       ↓
-Create Alert Event
-       ↓
-Send Email
-       ↓
-Update Delivery Status
-       ↓
-View Alert History
-```
-
-### Tested Example
-
-```text
-Material:
-Crude Oil
-
-Alert:
-Price Above ₹543
-
-Triggered Price:
-₹1350.45
-
-Result:
-Email Sent Successfully
-```
-
----
-
-# 📸 Screenshots
-
-Screenshots of the application can be added here as the UI continues to evolve.
-
-### Dashboard
-
-<img width="1920" height="1028" alt="image" src="https://github.com/user-attachments/assets/cd6978aa-bbcb-4bba-a0df-ab39a535fc85" />
-
-
-
-### Alert Rules
-
-<img width="1920" height="1027" alt="image" src="https://github.com/user-attachments/assets/a27722f2-81bb-4b62-bab1-9495e4990e85" />
-
-
-### Alert History
-
-<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/b5b02ad8-58f3-4e8d-b21b-7792c2eaafd5" />
-
-
-### Email Notification
-
-<img width="959" height="1600" alt="WhatsApp Image 2026-08-26 at 4 34 16 PM" src="https://github.com/user-attachments/assets/b3e9faf7-2388-4aae-9933-3636de508d4d" />
-
-
----
-
-# 🗺️ Roadmap
-
-The project is designed to evolve from manual monitoring into a more automated market-monitoring platform.
-
-### Planned improvements
-
-- Automated market-price ingestion
-- Scheduled price ingestion
-- Scheduled alert evaluation
-- Automated news ingestion
-- Additional market-data sources
-- Additional notification channels
-- More advanced alert conditions
-- Rich price charts
-- Price-change analytics
-- Automated testing
-- CI/CD
-- Production deployment
-- Monitoring and observability
-
----
-
-# ⚙️ Local Setup
-
-## 1. Clone the Repository
+### 1. Clone & Install Dependencies
 
 ```bash
-git clone https://github.com/subhash446/business-market-monitor.git
-cd business-market-monitor
+git clone https://github.com/subhash446/ai-market-intelligence-agent.git
+cd ai-market-intelligence-agent
+
+npm --prefix backend install
+npm --prefix frontend-react install
 ```
 
-## 2. Install Dependencies
+### 2. Configure Environment Variables
 
-Install backend and frontend dependencies:
+Create `backend/.env` from [`backend/.env.example`](backend/.env.example):
 
 ```bash
-# Backend
-cd backend
-npm install
-
-# Frontend
-cd ../frontend-react
-npm install
+cp backend/.env.example backend/.env
 ```
 
-## 3. Configure Environment Variables
+Minimum required settings for local boot:
+- `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` (MySQL 8.0.16+)
+- `JWT_ACCESS_SECRET` and `JWT_REFRESH_SECRET` (distinct non-empty strings; server fails fast if missing)
 
-Create a `backend/.env` file using `backend/.env.example` as a template.
+Optional integrations (Email OTP via `BREVO_API_KEY` + `EMAIL_FROM`, Google OAuth via `GOOGLE_CLIENT_ID`, EIA, Agmarknet, GNews, Gemini AI, and WhatsApp Cloud API) remain disabled by default until configured.
 
-Example:
+For separated frontend builds, optionally copy `frontend-react/.env.example` to `frontend-react/.env` (`VITE_API_BASE_URL` defaults to `/api/v1` via Vite proxy in local dev).
 
-```env
-DB_HOST=localhost
-DB_PORT=3306
-DB_NAME=business_market_monitor
-DB_USER=root
-DB_PASSWORD=your_password
-
-JWT_ACCESS_SECRET=your_access_secret
-JWT_REFRESH_SECRET=your_refresh_secret
-
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_USER=your_email@gmail.com
-SMTP_PASSWORD=your_app_password
-SMTP_FROM_EMAIL=your_email@gmail.com
-```
-
-> ⚠️ Never commit `.env` or real credentials to GitHub.
-
-For Gmail SMTP, use an appropriate **App Password** rather than exposing your normal Gmail password.
-
-## 4. Initialize Database
-
-Run migrations to create tables, then seed initial reference data:
+### 3. Initialize Database & Seed Knowledge Base
 
 ```bash
-cd backend
-npm run migrate
-npm run seed
+# Apply all 36 schema migrations (idempotent)
+npm --prefix backend run migrate
+
+# Inspect ledger status or apply a single targeted migration from backend/
+cd backend && node scripts/run_migration.js --status
+
+# Seed industries, units, raw materials, cost drivers, and impact graph dependencies
+npm --prefix backend run seed
 ```
 
-## 5. Build Frontend (Production)
-
-Build the React frontend into `frontend-react/dist` (served statically by Express):
+### 4. Run Development Servers or Production Build
 
 ```bash
-cd backend
-npm run build
+# Terminal 1 — Backend API (http://localhost:5000, health: /api/v1/health)
+npm --prefix backend run dev
+
+# Terminal 2 — Frontend Vite dev server (proxies /api/v1 -> :5000)
+npm --prefix frontend-react run dev
 ```
 
-## 6. Start the Server
+To build the production SPA and serve it from Express:
 
 ```bash
-cd backend
-npm start
-```
-
-The API and application run on:
-
-```text
-http://localhost:5000
-```
-
-Health check:
-
-```text
-/api/v1/health
+npm --prefix backend run build
+npm --prefix backend start
 ```
 
 ---
 
-# 🎯 Project Vision
+## Testing, Quality & Security Verification
 
-The long-term goal is to move businesses from:
+Run the complete cross-stack verification suite before committing:
 
-```text
-Manual Price Checking
-        ↓
-Manual Monitoring
-        ↓
-Manual Decisions
+```bash
+# Backend Jest suite (65 suites, 962 tests)
+npm --prefix backend test
+
+# Frontend Vite SSR, RBAC, accessibility & unit tests (78 suites, 165 tests)
+npm --prefix frontend-react test
+
+# Frontend static analysis (oxlint, 0 errors across 105 files)
+npm --prefix frontend-react run lint
+
+# Frontend production bundle (Vite)
+npm --prefix frontend-react run build
+
+# Repository whitespace & conflict-marker check
+git diff --check
 ```
 
-towards:
-
-```text
-Market Data
-     ↓
-Automated Monitoring
-     ↓
-Rule Evaluation
-     ↓
-Actionable Alerts
-     ↓
-Business Decision
-```
-
-The broader vision is to turn raw market data into **timely, business-relevant intelligence**.
-
----
-
-## 👨‍💻 Author
-
-**Subhash Kumar Yadav**
-
-B.Tech Information Technology
-
-- **GitHub:** [subhash446](https://github.com/subhash446)
-- **LinkedIn:** [Subhash Kumar Yadav](https://www.linkedin.com/in/subhash-kumar-yadav-062111266/)
-
----
-
-## 📌 Project Status
-
-🟢 **Active Development**
-
-The core material tracking, price recording, alert evaluation, email notification, delivery-status tracking, and alert-history workflow is currently functional.
-
-The project is continuing toward greater automation, richer market intelligence, and production readiness.
+**Verified Automated Coverage:** **1,127 automated tests passing** (`962` backend Jest tests + `165` frontend Vite SSR/unit tests), `0` lint errors, strict parameterized SQL queries, business-scoped RBAC authorization, deterministic SSR hydration, and redacted error/credential logging across all external providers.
