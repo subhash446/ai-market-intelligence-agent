@@ -1,122 +1,308 @@
 /**
- * Onboarding page — industry grid and multi-step form styles
- * Business Market Monitor — Frontend v1.0
- *
- * Doc 3 §5.3, Doc 4 §3.1 — pages/onboarding.html
- * App Shell layout (sidebar present). No auth-card centering.
+ * Onboarding page — Split-Canvas "Live Workspace Blueprint"
+ * AI Market Intelligence Agent (AMIA) — Obsidian-Zinc Craft
  */
 
-/* ── Onboarding header & container ──────────────────────────── */
-.onboarding-page-header {
+/* ── Full-Viewport Canvas Shell ───────────────────────────────── */
+
+.onboarding-shell {
+  min-height: 100vh;
   width: 100%;
-  padding: var(--space-5) var(--space-4) var(--space-3);
-  margin-bottom: 0;
-  border-bottom: 1px solid var(--color-border);
-  background-color: var(--color-bg-surface);
-}
-
-.onboarding-page-header__inner {
-  max-width: 760px;
-  margin: 0 auto;
-  width: 100%;
-}
-
-.onboarding-container {
-  max-width: 760px;
-  margin: 0 auto;
-  /* Vertical padding only — horizontal padding comes from .main-content
-   * so we don't double-pad on narrow viewports. */
-  padding: var(--space-4) 0;
-}
-
-.onboarding-preview-error {
-  margin: 0;
-  color: var(--color-danger);
-}
-
-/* ── Step indicator ───────────────────────────────────────────── */
-.onboarding-progress {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  margin-bottom: var(--space-8);
-}
-
-.step-indicator__item {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-  position: relative;
-  flex: 1;
-  max-width: 120px;
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  overflow-x: clip;
 }
 
-/* Connecting line between steps */
-.step-indicator__item + .step-indicator__item::before {
-  content: '';
-  position: absolute;
-  top: 18px;
-  right: calc(50% + 20px);
-  left: calc(-50% + 20px);
-  height: 1px;
-  background-color: var(--color-border);
-  transition: background-color var(--transition-base);
+/* ── Minimal Full-Width Top Chrome Bar (60px) ─────────────────── */
+
+.ob-topbar {
+  width: 100%;
+  height: 60px;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg-base);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  flex-shrink: 0;
 }
 
-.step-indicator__item--complete + .step-indicator__item::before {
-  background-color: var(--color-primary);
-}
-
-.step-indicator__circle {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-full);
-  border: 2px solid var(--color-border-strong);
-  background-color: var(--color-bg-surface);
-  color: var(--color-text-secondary);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
+.ob-topbar__inner {
+  max-width: 1180px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.ob-topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ob-topbar__emblem {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  transition: border-color var(--transition-base),
-              background-color var(--transition-base),
-              color var(--transition-base);
-  position: relative;
-  z-index: 1;
+  flex-shrink: 0;
 }
 
-.step-indicator__item--active .step-indicator__circle {
-  border-color: var(--color-primary);
-  background-color: var(--color-primary-subtle);
-  color: var(--color-primary);
-}
-
-.step-indicator__item--complete .step-indicator__circle {
-  border-color: var(--color-primary);
-  background-color: var(--color-primary);
-  color: #fff;
-}
-
-.step-indicator__label {
-  font-size: var(--text-xs);
-  font-weight: var(--weight-medium);
-  color: var(--color-text-secondary);
-  text-align: center;
+.ob-topbar__wordmark-full {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+  letter-spacing: var(--tracking-tight);
   white-space: nowrap;
 }
 
-.step-indicator__item--active .step-indicator__label {
-  color: var(--color-primary);
+.ob-topbar__wordmark-compact {
+  display: none;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-primary);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
-.step-indicator__item--complete .step-indicator__label {
+.ob-topbar__divider {
+  width: 1px;
+  height: 16px;
+  background-color: var(--color-border-strong);
+  flex-shrink: 0;
+}
+
+.ob-topbar__context {
+  font-size: 11px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.ob-topbar__account {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.ob-topbar__email {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  max-width: 240px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ob-topbar__signout {
+  border-color: var(--color-border);
   color: var(--color-text-secondary);
 }
 
-/* ── Onboarding step sections ─────────────────────────────────── */
+.ob-topbar__signout:hover:not(:disabled) {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+
+@media (max-width: 639px) {
+  .ob-topbar__inner {
+    padding: 0 var(--space-4);
+    gap: var(--space-2);
+  }
+
+  .ob-topbar__email {
+    display: none;
+  }
+}
+
+@media (max-width: 479px) {
+  .ob-topbar__wordmark-full {
+    display: none;
+  }
+
+  .ob-topbar__wordmark-compact {
+    display: inline;
+  }
+
+  .ob-topbar__context {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* ── Main Centered Workspace Stage ────────────────────────────── */
+
+.ob-main {
+  flex: 1;
+  width: 100%;
+  padding: var(--space-6) var(--space-6) var(--space-10);
+}
+
+.ob-stage {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.ob-stage--dossier {
+  max-width: 560px;
+}
+
+@media (max-width: 639px) {
+  .ob-main {
+    padding: var(--space-5) var(--space-4) var(--space-8);
+  }
+}
+
+/* ── Precision 3-Step Horizontal Stepper ──────────────────────── */
+
+.ob-stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+  flex-wrap: nowrap;
+}
+
+.ob-stage--dossier .ob-stepper {
+  justify-content: center;
+  margin-bottom: var(--space-6);
+}
+
+.ob-stepper__segment {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.ob-stepper__connector {
+  width: 36px;
+  height: 1px;
+  background-color: var(--color-border);
+  flex-shrink: 0;
+  transition: background-color var(--transition-base);
+}
+
+.ob-stepper__connector--filled {
+  background-color: var(--color-primary);
+}
+
+.ob-stepper__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.ob-stepper__circle {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-bg-card);
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color var(--transition-fast),
+              background-color var(--transition-fast),
+              color var(--transition-fast);
+}
+
+.ob-stepper__item--active .ob-stepper__circle {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-subtle);
+  color: var(--color-primary-light);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+}
+
+.ob-stepper__item--complete .ob-stepper__circle {
+  border-color: var(--color-success);
+  background-color: var(--color-success-subtle);
+  color: var(--color-success);
+}
+
+.ob-stepper__label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.ob-stepper__item--active .ob-stepper__label {
+  color: var(--color-text-primary);
+  font-weight: var(--weight-semibold);
+}
+
+.ob-stepper__item--complete .ob-stepper__label {
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 520px) {
+  .ob-stepper__connector {
+    width: 16px;
+  }
+
+  .ob-stepper__label {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 479px) {
+  .ob-stepper {
+    gap: 4px;
+  }
+
+  .ob-stepper__segment {
+    gap: 5px;
+  }
+
+  .ob-stepper__circle {
+    width: 22px;
+    height: 22px;
+    font-size: 10px;
+  }
+
+  .ob-stepper__connector {
+    width: 10px;
+  }
+
+  .ob-stepper__label {
+    font-size: 10.5px;
+  }
+}
+
+/* ── Split Canvas Grid (Steps 1 & 2) ──────────────────────────── */
+
+.ob-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.95fr);
+  gap: 40px;
+  align-items: start;
+}
+
+@media (max-width: 959px) {
+  .ob-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+.ob-console {
+  min-width: 0;
+}
+
 .onboarding-step {
   display: none;
 }
@@ -125,78 +311,60 @@
   display: block;
 }
 
-.onboarding-step__heading {
-  font-size: var(--text-xl);
-  font-weight: var(--weight-semibold);
-  color: var(--color-text-primary);
-  margin-bottom: var(--space-2);
+.ob-step-header {
+  margin-bottom: var(--space-5);
 }
 
-.onboarding-step__body {
+.ob-heading {
+  font-size: clamp(1.375rem, 2.2vw, 1.625rem);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text-primary);
+  margin: 0 0 6px 0;
+  line-height: 1.25;
+}
+
+.ob-subtitle {
   font-size: var(--text-sm);
   color: var(--color-text-secondary);
-  margin-bottom: var(--space-6);
+  margin: 0;
+  line-height: 1.5;
 }
 
-/* ── Industry card grid ───────────────────────────────────────── */
+/* ── Industry Selection Grid (Clean 2-Column Architecture) ────── */
+
 .industry-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-3);
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-5);
 }
 
 @media (min-width: 540px) {
   .industry-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 900px) {
-  .industry-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-/* Skeleton cards while industries load */
 .industry-grid .error-state {
   grid-column: 1 / -1;
 }
 
-.industry-grid-skeleton {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-3);
-  margin-bottom: var(--space-6);
-}
-
-@media (min-width: 540px) {
-  .industry-grid-skeleton {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 900px) {
-  .industry-grid-skeleton {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
 .industry-card-skeleton {
-  height: 120px;
+  height: 108px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
 }
 
-/* Individual industry card */
 .industry-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-2);
-  padding: var(--space-5);
-  background-color: var(--color-bg-surface);
-  border: 2px solid var(--color-border);
+  gap: 6px;
+  padding: 16px 18px;
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   cursor: pointer;
   transition: border-color var(--transition-fast),
@@ -209,7 +377,7 @@
 
 .industry-card:hover {
   border-color: var(--color-border-strong);
-  background-color: var(--color-bg-hover);
+  background-color: var(--color-bg-elevated);
   transform: translateY(-1px);
 }
 
@@ -220,92 +388,645 @@
 
 .industry-card--selected {
   border-color: var(--color-primary);
-  background-color: var(--color-primary-subtle);
+  background-color: #161b26;
 }
 
 .industry-card--selected:hover {
-  border-color: var(--color-primary-hover);
-  background-color: var(--color-primary-subtle);
+  border-color: var(--color-primary-light);
+  background-color: #19202e;
+}
+
+.industry-card__top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
 }
 
 .industry-card__icon {
-  font-size: 1.75rem;
-  color: var(--color-primary);
-  margin-bottom: var(--space-1);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition-fast),
+              background-color var(--transition-fast),
+              border-color var(--transition-fast);
 }
 
 .industry-card--selected .industry-card__icon {
-  color: var(--color-primary);
+  background-color: var(--color-primary-subtle);
+  border-color: rgba(96, 165, 250, 0.35);
+  color: var(--color-primary-light);
+}
+
+.industry-card__check {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-button);
+  color: var(--color-primary-foreground);
+  font-size: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .industry-card__name {
-  font-size: var(--text-base);
+  font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   color: var(--color-text-primary);
+  line-height: 1.3;
 }
 
 .industry-card__description {
   font-size: var(--text-xs);
-  color: var(--color-text-secondary);
-  line-height: var(--leading-relaxed);
+  color: var(--color-text-muted);
+  line-height: 1.45;
 }
 
-/* ── Step actions row ─────────────────────────────────────────── */
-.onboarding-actions {
+/* ── Anchored Step 1 CTA Bar ──────────────────────────────────── */
+
+.ob-cta-bar {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--space-3);
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
 }
 
-.onboarding-actions .btn {
-  min-width: 120px;
+.ob-cta-bar__meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
 }
 
-/* ── Step 3 — success / confirmation ─────────────────────────── */
-.onboarding-success {
+.ob-continue-btn {
+  min-width: 148px;
+}
+
+@media (max-width: 479px) {
+  .ob-cta-bar {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .ob-cta-bar__meta {
+    text-align: center;
+  }
+
+  .ob-continue-btn {
+    width: 100%;
+  }
+}
+
+/* Mobile inline feeds preview (only shown <= 959px) */
+.ob-mobile-feeds {
+  display: none;
+  margin-bottom: var(--space-4);
+}
+
+@media (max-width: 959px) {
+  .ob-mobile-feeds {
+    display: block;
+  }
+}
+
+/* ── Step 2 Framed Form Card ──────────────────────────────────── */
+
+.ob-form-card {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+@media (max-width: 479px) {
+  .ob-form-card {
+    padding: var(--space-4);
+  }
+}
+
+.ob-input {
+  background-color: var(--color-bg-subtle);
+  border-color: var(--color-border);
+}
+
+.ob-input:focus {
+  background-color: var(--color-bg-elevated);
+}
+
+.ob-textarea {
+  min-height: 84px;
+}
+
+.ob-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  margin-top: var(--space-1);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 479px) {
+  .ob-form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
+
+/* ── Right Column Sticky Blueprint Card ───────────────────────── */
+
+.ob-blueprint-aside {
+  position: sticky;
+  top: 84px;
+  min-width: 0;
+}
+
+@media (max-width: 959px) {
+  .ob-blueprint-aside {
+    position: static;
+  }
+}
+
+.ob-blueprint {
+  background-color: var(--color-bg-card);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.038) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.ob-blueprint__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--color-border);
+  background-color: rgba(14, 14, 17, 0.85);
+}
+
+.ob-blueprint__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ob-blueprint__desk {
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.ob-blueprint__tag {
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-elevated);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.ob-blueprint__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.ob-blueprint__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.ob-blueprint__dot--active {
+  background-color: var(--color-success);
+}
+
+/* Identity block */
+.ob-blueprint__identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ob-blueprint__monogram {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-primary-light);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ob-blueprint__identity-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.ob-blueprint__biz-name {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ob-blueprint__industry-row {
+  margin-top: 4px;
+}
+
+.ob-blueprint__industry-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--color-text-muted);
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.ob-blueprint__industry-pill--set {
+  color: var(--color-primary-light);
+  background-color: var(--color-primary-subtle);
+  border-color: rgba(96, 165, 250, 0.28);
+}
+
+/* Auto-Wired Material Feeds section */
+.ob-blueprint__section {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ob-blueprint__section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: 12px;
+}
+
+.ob-blueprint__section-title {
+  font-size: 10.5px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.ob-blueprint__count {
+  font-size: 11px;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+}
+
+.ob-blueprint__empty {
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: 22px 16px;
+  text-align: center;
+  background-color: rgba(14, 14, 17, 0.6);
+}
+
+.ob-blueprint__empty-icon {
+  font-size: 1.125rem;
+  color: var(--color-text-muted);
+  margin-bottom: 8px;
+}
+
+.ob-blueprint__empty-text {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.ob-blueprint__loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.ob-blueprint__note {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.onboarding-preview-error {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-danger);
+}
+
+.ob-feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.ob-feed-list--compact {
+  max-height: 220px;
+}
+
+.ob-feed-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.ob-feed-row__main {
+  min-width: 0;
+  flex: 1;
+}
+
+.ob-feed-row__title-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ob-feed-row__name {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ob-feed-row__unit {
+  font-size: 10.5px;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.ob-feed-row__desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 11px;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+.ob-feed-row__badge {
+  flex-shrink: 0;
+}
+
+.ob-feed-pill {
+  font-size: 10.5px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Blueprint Routing Footer */
+.ob-blueprint__footer {
+  padding: 14px 18px;
+  background-color: rgba(14, 14, 17, 0.72);
+}
+
+.ob-routing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ob-routing-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ob-routing-row__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.ob-routing-row__label i {
+  color: var(--color-text-muted);
+  width: 14px;
+  text-align: center;
+}
+
+.ob-routing-pill {
+  font-size: 10.5px;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.ob-routing-pill--ready,
+.ob-routing-pill--configured {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  border: 1px solid rgba(74, 222, 128, 0.28);
+}
+
+.ob-routing-pill--optional {
+  background-color: var(--color-bg-elevated);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+}
+
+/* ── Step 3 Centered Executive Dossier ────────────────────────── */
+
+.ob-dossier {
+  width: 100%;
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: var(--space-4);
-  padding: var(--space-8) var(--space-4);
 }
 
-.onboarding-success__icon {
-  font-size: 4rem;
+@media (max-width: 479px) {
+  .ob-dossier {
+    padding: var(--space-5) var(--space-4);
+  }
+}
+
+.ob-dossier__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-success-subtle);
+  border: 1px solid rgba(74, 222, 128, 0.35);
   color: var(--color-success);
+  font-size: 1.125rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-4);
 }
 
-.onboarding-success__title {
+.ob-dossier__title {
   font-size: var(--text-2xl);
   font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text-primary);
+  margin: 0 0 6px 0;
+}
+
+.ob-dossier__subtitle {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--space-5) 0;
+  line-height: 1.5;
+}
+
+.ob-dossier__subtitle strong {
   color: var(--color-text-primary);
 }
 
-.onboarding-success__details {
+.ob-dossier__table-wrap {
+  width: 100%;
+  background-color: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  text-align: left;
+  margin-bottom: var(--space-6);
+}
+
+.ob-dossier__table-header {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  background-color: var(--color-bg-elevated);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 10.5px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
 }
 
-.onboarding-success__detail {
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
+.ob-dossier__table-body {
+  max-height: 220px;
+  overflow-y: auto;
 }
 
-.onboarding-success__body {
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
-  line-height: var(--leading-relaxed);
-  max-width: 400px;
+.ob-dossier__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-border);
 }
+
+.ob-dossier__row:last-child {
+  border-bottom: none;
+}
+
+.ob-dossier__mat {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.ob-dossier__mat-name {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ob-dossier__mat-unit {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.ob-dossier__badge-col {
+  flex-shrink: 0;
+}
+
+.ob-dossier__alert {
+  width: 100%;
+  text-align: left;
+}
+
+.ob-dossier__cta {
+  width: 100%;
+}
+
+/* ── Reduced Motion Support ───────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .step-indicator__item + .step-indicator__item::before,
-  .step-indicator__circle,
-  .industry-card {
+  .ob-stepper__connector,
+  .ob-stepper__circle,
+  .industry-card,
+  .industry-card__icon {
     transition: none;
+  }
+
+  .industry-card:hover {
+    transform: none;
   }
 }

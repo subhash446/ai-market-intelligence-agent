@@ -380,3 +380,26 @@ export function getSafeExternalUrl(rawUrl) {
     return null;
   }
 }
+
+/**
+ * Derive a deterministic 2-character workspace monogram from business name
+ * (falling back to industry name, or "AM" before either is entered).
+ *
+ * @param {string|null|undefined} businessName
+ * @param {string|null|undefined} industryName
+ * @returns {string}
+ */
+export function getWorkspaceMonogram(businessName, industryName) {
+  const source = (businessName ?? '').trim() || (industryName ?? '').trim();
+  if (!source) return 'AM';
+  const words = source
+    .replace(/[^a-zA-Z0-9\s]/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (words.length >= 2) {
+    return `${words[0][0]}${words[1][0]}`.toUpperCase();
+  }
+  const single = words[0] ?? '';
+  return single.slice(0, 2).toUpperCase() || 'AM';
+}
