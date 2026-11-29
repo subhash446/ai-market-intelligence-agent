@@ -8,7 +8,7 @@
 
 > B2B raw-material price intelligence, multi-hop supply-chain impact analysis, and procurement automation SaaS for manufacturing SMEs.
 >
-> **Live Demo:** https://business-market-monitor.pages.dev
+> **Live Website:** https://business-market-monitor.pages.dev
 
 ---
 
